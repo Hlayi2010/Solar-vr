@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ultimate Solar System VR - Landscape</title>
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<script>
+// INFO + ZOOM COMPONENT
+AFRAME.registerComponent('planet-system', {
+  schema: { message: {type: 'string'} },
+
+  init: function () {
+    this.el.addEventListener('click', () => {
+      // Show info
+      document.querySelector('#infoText')
+        .setAttribute('value', this.data.message);
+
+      // Zoom camera slightly closer
+      let cam = document.querySelector('#cam');
+      let pos = this.el.object3D.position;
+      cam.setAttribute('animation',
+        `property: position; to:   ; dur: 1500`);
+    });
+
+    // Glow on hover
+    this.el.addEventListener('mouseenter', () => {
+      this.el.setAttribute('material', 'emissive: #444; emissiveIntensity: 0.8');
+    });
+
+    this.el.addEventListener('mouseleave', () => {
+      this.el.setAttribute('material', 'emissiveIntensity: 0');
+    });
+  }
+});
+</script>
+
+<style>
+  body, html { margin: 0; overflow: hidden; width: 100%; height: 100%; }
+  a-scene { width: 100%; height: 100%; }
+</style>
+
+</head>
+
+<body>
+<a-scene embedded vr-mode-ui="enabled: true" background="color: black">
+
+  <!-- STAR SKY -->
+  <a-sky color="#000010"></a-sky>
+
+  <!-- CAMERA + GAZE -->
+  <a-entity id="cam" camera look-controls position="0 10 45">
+    <a-cursor fuse="true"
+              fuse-timeout="1500"
+              color="white"
+              animation__fuse="property: scale; startEvents: fusing; dur: 1500; from: 1 1 1; to: 0.3 0.3 0.3">
+    </a-cursor>
+  </a-entity>
+
+  <!-- SUN -->
+  <a-sphere position="0 10 0" radius="3" color="#FDB813"
+    animation="property: rotation; to: 0 360 0; loop: true; dur: 10000">
+  </a-sphere>
+  <a-text value="Sun" position="0 14 0" align="center" color="yellow"></a-text>
+
+  <!-- MERCURY -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 6000">
+    <a-sphere position="6 10 0" radius="0.5" color="gray"
+      planet-system="message: Mercury - Closest planet to the Sun.">
+    </a-sphere>
+    <a-text value="Mercury" position="6 11 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- VENUS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 9000">
+    <a-sphere position="9 10 0" radius="0.7" color="orange"
+      planet-system="message: Venus - Hottest planet in the Solar System.">
+    </a-sphere>
+    <a-text value="Venus" position="9 11 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- EARTH + MOON -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 12000">
+    <a-sphere position="13 10 0" radius="0.8" color="blue"
+      planet-system="message: Earth - The only known planet with life.">
+    </a-sphere>
+    <a-text value="Earth" position="13 11 0" align="center" color="white"></a-text>
+
+    <!-- Moon -->
+    <a-entity position="13 10 0"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 4000">
+      <a-sphere position="1.5 0 0" radius="0.2" color="white"></a-sphere>
+      <a-text value="Moon" position="1.5 0.5 0" align="center" color="white" scale="1 1 1"></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- MARS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 15000">
+    <a-sphere position="17 10 0" radius="0.6" color="red"
+      planet-system="message: Mars - The Red Planet.">
+    </a-sphere>
+    <a-text value="Mars" position="17 11 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- ASTEROID BELT -->
+  <a-ring position="0 10 0"
+          radius-inner="20"
+          radius-outer="22"
+          rotation="-90 0 0"
+          color="#444">
+  </a-ring>
+
+  <!-- JUPITER -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 20000">
+    <a-sphere position="23 10 0" radius="1.5" color="#d9a066"
+      planet-system="message: Jupiter - Largest planet in the Solar System.">
+    </a-sphere>
+    <a-text value="Jupiter" position="23 12 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- SATURN + RINGS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 24000">
+    <a-sphere position="28 10 0" radius="1.2" color="#f5deb3"
+      planet-system="message: Saturn - Famous for its beautiful rings.">
+    </a-sphere>
+    <a-ring position="28 10 0"
+            radius-inner="1.5"
+            radius-outer="2.5"
+            rotation="90 0 0"
+            color="#ccc">
+    </a-ring>
+    <a-text value="Saturn" position="28 12 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- URANUS -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 28000">
+    <a-sphere position="33 10 0" radius="1" color="#7fffd4"
+      planet-system="message: Uranus - Rotates on its side.">
+    </a-sphere>
+    <a-text value="Uranus" position="33 12 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- NEPTUNE -->
+  <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 32000">
+    <a-sphere position="38 10 0" radius="1" color="#4169e1"
+      planet-system="message: Neptune - Farthest planet from the Sun.">
+    </a-sphere>
+    <a-text value="Neptune" position="38 12 0" align="center" color="white"></a-text>
+  </a-entity>
+
+  <!-- INFO PANEL -->
+  <a-plane position="0 1 -15" width="24" height="3" color="#111"></a-plane>
+  <a-text id="infoText"
+          value="Look at a planet to zoom and learn about it."
+          position="-11 1 -14.9"
+          width="22"
+          color="white">
+  </a-text>
+
+</a-scene>
+</body>
+</body>
